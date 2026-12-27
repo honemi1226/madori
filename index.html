@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>わが家の間取り模型</title>
+<meta name="claude:search" content="屋根を外した日本の平屋を、画面で回しながら中をのぞける3Dの間取り模型。部屋のボタンで近づき、壁の高さ、名札、屋根を切り替えられる。畳の和室、床の間の骨の棚、台所、お風呂、縁側、コンクリートのテラス、玄関がある。ドールハウス、3D floor plan。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="わが家の間取り模型">
+<meta property="og:description" content="屋根を外して、ぐるぐる回しながら中をのぞける3Dの家。骨の棚と猫がいます。">
+<meta property="og:url" content="https://honemi1226.github.io/madori/">
+<meta property="og:image" content="https://honemi1226.github.io/madori/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--g:#33422f;--cream:#f7f0dc;--blue:#2b66b4;--ink:#1d261b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--g);color:var(--cream);font:500 16px/1.55 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;outline:none}
+header{position:fixed;left:16px;top:12px;max-width:min(330px,calc(100vw - 32px));pointer-events:none;text-shadow:0 1px 6px #33422f}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:900}
+#say{margin:0;font-size:15px}
+#tools{position:fixed;right:16px;top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+button,label.r{font:700 15px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;min-height:44px;border:0;border-radius:6px;background:var(--cream);color:var(--ink);padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label.r{display:flex;align-items:center;gap:10px}
+#cut{width:110px;accent-color:var(--blue)}
+nav{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;background:#263223}
+nav button{flex:none;padding:0 10px}
+#names span{position:fixed;left:0;top:0;transform-origin:0 0;background:#f7f0dce8;color:var(--ink);font-weight:700;font-size:13px;line-height:1;padding:5px 7px;border-radius:4px;white-space:nowrap;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;pointer-events:none}
+@media(max-width:640px){#tools{top:auto;bottom:94px;flex-direction:row;left:16px;right:16px;justify-content:flex-start;gap:6px}#tools button,label.r{padding:0 10px;font-size:14px}#cut{width:80px}}
+</style></head><body>
+<div id="stage"></div><div id="names"></div>
+<header><h1>わが家の間取り模型</h1><p id="say">ドラッグで回す。二本指かホイールで近づく。</p></header>
+<div id="tools">
+<button id="tName" aria-pressed="true">名札</button><button id="tRoof" aria-pressed="false">屋根</button>
+<label class="r" for="cut">壁の高さ<input id="cut" type="range" min="0.3" max="2.6" step="0.05" value="2.6"></label></div>
+<nav id="nav" aria-label="部屋"></nav><div id="load">模型を組み立てています</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="bones.js"></script>
+<script src="model.js"></script>
+</body></html>
